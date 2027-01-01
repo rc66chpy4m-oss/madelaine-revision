@@ -1,0 +1,4 @@
+customtkinter>=5.2.2
+packaging>=23.0
+# Optionnel — uniquement pour exécuter scripts/extract_sources.py sur les PDF sources :
+# pypdf>=4.0.0

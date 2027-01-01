@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Madelaine avant l'aube — Application de révision</title>
+  <meta name="description" content="Application complète de révision pour le roman Madelaine avant l'aube de Sandrine Collette : fiches, personnages, symboles, frise, citations, flashcards et quiz hors-ligne." />
+  <meta name="theme-color" content="#11151c" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Madelaine" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Barre latérale (ordinateur & tiroir mobile) -->
+    <aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">M</div>
+        <div class="brand-text">
+          <div class="brand-title">Madelaine</div>
+          <div class="brand-sub">avant l'aube · Révisions</div>
+        </div>
+        <button class="icon-btn mobile-only" id="btn-close-drawer" aria-label="Fermer le menu">✕</button>
+      </div>
+
+      <form class="global-search" id="global-search-form" role="search">
+        <input
+          type="search"
+          id="global-search-input"
+          placeholder="Rechercher partout…"
+          autocomplete="off"
+          aria-label="Rechercher dans toute la base"
+        />
+      </form>
+
+      <nav class="nav-list" id="desktop-nav">
+        <button class="nav-btn active" data-view="dashboard"><span class="nav-ico">🏠</span><span>Tableau de bord</span></button>
+        <button class="nav-btn" data-view="course"><span class="nav-ico">📚</span><span>Apprendre le cours</span><span class="nav-count" id="count-course"></span></button>
+        <button class="nav-btn" data-view="fiches"><span class="nav-ico">📖</span><span>Fiches &amp; Résumés</span><span class="nav-count" id="count-fiches"></span></button>
+        <button class="nav-btn" data-view="characters"><span class="nav-ico">👥</span><span>Personnages &amp; Symboles</span></button>
+        <button class="nav-btn" data-view="timeline"><span class="nav-ico">⏳</span><span>Frise &amp; Défi Chrono</span></button>
+        <button class="nav-btn" data-view="quotes"><span class="nav-ico">❝</span><span>Citations</span><span class="nav-count" id="count-quotes"></span></button>
+        <button class="nav-btn" data-view="flashcards"><span class="nav-ico">🃏</span><span>Flashcards</span><span class="nav-count" id="count-flashcards"></span></button>
+        <button class="nav-btn" data-view="quiz"><span class="nav-ico">✅</span><span>Quiz QCM</span><span class="nav-count" id="count-quiz"></span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-pill" id="offline-indicator" hidden>Mode hors-ligne actif</div>
+
+        <button class="util-btn accent-btn" id="btn-install-pwa" hidden>📲 Installer l'application</button>
+        <button class="util-btn" id="btn-theme">☀ Passer en mode clair</button>
+
+        <div class="sync-row">
+          <button class="util-btn small" id="btn-import" title="Importer un progress.json depuis l'app Python ou un autre appareil">⬇ Importer</button>
+          <button class="util-btn small" id="btn-export" title="Exporter progress.json (compatible avec l'app Python)">⬆ Exporter</button>
+          <input type="file" id="import-file-input" accept=".json,application/json" hidden />
+        </div>
+
+        <button class="util-btn ghost" id="btn-reset">↺ Réinitialiser la progression</button>
+      </div>
+    </aside>
+
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+
+    <!-- Colonne principale -->
+    <div class="main-wrap">
+      <!-- En-tête mobile -->
+      <header class="mobile-header">
+        <button class="icon-btn" id="btn-open-drawer" aria-label="Ouvrir le menu">☰</button>
+        <div class="mobile-title">
+          <strong>Madelaine avant l'aube</strong>
+          <span>Sandrine Collette</span>
+        </div>
+        <button class="icon-btn" id="btn-mobile-theme" aria-label="Changer de thème">☀</button>
+      </header>
+
+      <!-- Zone de contenu dynamique -->
+      <main class="main-content" id="app-main" tabindex="-1">
+        <div class="loading-state">
+          <div class="spinner" aria-hidden="true"></div>
+          <p>Chargement de la base pédagogique…</p>
+        </div>
+      </main>
+
+      <!-- Barre de navigation inférieure (mobile / PWA) -->
+      <nav class="bottom-nav" id="bottom-nav" aria-label="Navigation rapide">
+        <button class="bnav-btn active" data-view="dashboard"><span>🏠</span><small>Accueil</small></button>
+        <button class="bnav-btn" data-view="course"><span>📚</span><small>Cours</small></button>
+        <button class="bnav-btn" data-view="flashcards"><span>🃏</span><small>Cartes</small></button>
+        <button class="bnav-btn" data-view="quiz"><span>✅</span><small>Quiz</small></button>
+        <button class="bnav-btn" data-view="fiches"><span>📖</span><small>Fiches</small></button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Notification toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

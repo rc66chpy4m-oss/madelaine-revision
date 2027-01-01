@@ -1,0 +1,22 @@
+# Sources protégées par le droit d'auteur : ne jamais les publier
+sources/
+sources/*.pdf
+sources/*.txt
+
+# Progression locale (personnelle)
+python_app/progress.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+build/
+dist/
+*.spec
+
+# OS / éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
